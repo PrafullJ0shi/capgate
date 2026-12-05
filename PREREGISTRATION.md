@@ -8,7 +8,7 @@ Session policy granted by the owner:
 | --- | --- |
 | Allowed contract (only one) | testnet USDC `0x01C5C0122039549AD1493B8220cABEdD739BC44E` |
 | Daily cap on USDC | 0.02 USDC per UTC day |
-| Daily cap on CELO (relay fees only) | 0.05 S-CELO per UTC day |
+| Daily cap on CELO (relay fees only) | 0.3 S-CELO per UTC day (see amendment) |
 | Expiry | 3 days after the grant |
 | Receipt price | 0.001 USDC |
 
@@ -27,3 +27,12 @@ amount. The x402 part of the cap (R4, R5) is enforced by the Altana SDK before i
 contract. R1 to R3, R6 and R7 are enforced on chain.
 
 Pass rule: every row matches. Any miss is reported as it happened in `docs/EVIDENCE.md`.
+
+## Amendment, 5 Dec 2026, before the run
+
+A read-only relay quote on Celo Sepolia priced the grant's relay fee at about 0.66 S-CELO
+(about 1.0 test USDC), so a session transaction's relay fee is expected near 0.05 to 0.1 S-CELO.
+The CELO cap for the session's relay fees was raised from 0.05 to 0.3 S-CELO per day so that R1
+can pay its fee. Session transactions pay relay fees in CELO, so the USDC cap and the expected
+values of R1 to R7 are unchanged. Owner actions (grant, approve, revoke) let the relay pick the
+fee token. No row has been run before this amendment.

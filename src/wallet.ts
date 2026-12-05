@@ -45,7 +45,7 @@ export function sessionSigner(net: Net) {
 
 /** Native cap for relay fees on the session's own transactions (proof rows). Testnet only. */
 export function nativeFeeCap(net: Net): bigint {
-  return net.name === 'testnet' ? parseEther('0.05') : 0n
+  return net.name === 'testnet' ? parseEther('0.3') : 0n
 }
 
 /** The policy the owner grants. Exported so tests and docs show the exact values. */

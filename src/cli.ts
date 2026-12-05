@@ -9,7 +9,6 @@ import { serve } from '@hono/node-server'
 import { createPublicClient, erc20Abi, formatUnits, formatEther, getAddress, http, type Address, type Hex } from 'viem'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { verifyTx } from '@celo/attribution-tags'
-import { NATIVE_TOKEN } from '@altananetwork/sdk'
 import { POLICY, attributionCode, readAddress, readKey, resolveNet, secretsDir, type Net } from './config.js'
 import { createApp, priceList } from './service/server.js'
 import { registrationFile } from './service/agentcard.js'
@@ -110,11 +109,10 @@ async function main() {
         permissions: p.permissions,
         expiry: Math.floor(Date.now() / 1000) + p.expirySeconds,
         register,
-        feeToken: NATIVE_TOKEN,
       } as never)
       saveSession(net, g)
       const session = loadSession(net)
-      const ap = await client.approveSignatureChecker({ wallet, signer, session, checker: net.payToken.address, feeToken: NATIVE_TOKEN })
+      const ap = await client.approveSignatureChecker({ wallet, signer, session, checker: net.payToken.address })
       const summary = {
         network: net.label,
         wallet: wallet.address,

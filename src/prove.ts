@@ -65,9 +65,9 @@ export async function prove(net: Net, outDir: string): Promise<Row[]> {
   if (!apiKey) {
     // self-settlement: the seller's settler key needs a little gas
     const pub = makeClient(net)
-    if ((await pub.getBalance({ address: seller })) < parseEther('0.01')) {
+    if ((await pub.getBalance({ address: seller })) < parseEther('0.1')) {
       const admin = createWalletClient({ account: privateKeyToAccount(readKey(net, 'admin')), chain: net.chain, transport: http(net.rpc) })
-      const h = await admin.sendTransaction({ to: seller, value: parseEther('0.02'), chain: net.chain })
+      const h = await admin.sendTransaction({ to: seller, value: parseEther('0.15'), chain: net.chain })
       await pub.waitForTransactionReceipt({ hash: h })
     }
   }
