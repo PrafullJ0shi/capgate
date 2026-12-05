@@ -24,11 +24,11 @@ export function registrationFile(i: RegistrationInput) {
     image: 'https://prafullj0shi.github.io/capgate/assets/mark.png',
     services: [
       { name: 'web', endpoint: 'https://github.com/PrafullJ0shi/capgate' },
-      { name: 'receipts-x402', endpoint: `${i.serviceUrl.replace(/\/$/, '')}/receipt/{txHash}` },
+      ...(i.serviceUrl ? [{ name: 'receipts-x402', endpoint: `${i.serviceUrl.replace(/\/$/, '')}/receipt/{txHash}` }] : []),
       { name: 'wallet', endpoint: `${i.net.caip2}:${i.agentWallet}` },
       { name: 'payTo', endpoint: `${i.net.caip2}:${i.payTo}` },
     ],
-    x402Support: true,
+    x402Support: Boolean(i.serviceUrl),
     active: true,
     supportedTrust: ['reputation'],
   }
