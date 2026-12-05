@@ -80,8 +80,10 @@ function settlementOf(res: Response): Hex | undefined {
 /** Returns a fetch that pays x402 challenges, from the Altana session (default) or a plain key. */
 function payingFetch(net: Net, mode: PayMode): (url: string) => Promise<Response> {
   if (mode === 'eoa') {
+    // Plain-key fallback: the agent wallet's own key signs EIP-3009 payments.
+    // Only valid while that address has no EIP-7702 code (before any Altana action).
     const client = new x402Client()
-    client.register('eip155:*', new ExactEvmScheme(privateKeyToAccount(readKey(net, 'session'))))
+    client.register('eip155:*', new ExactEvmScheme(privateKeyToAccount(readKey(net, 'admin'))))
     const f = wrapFetchWithPayment(fetch, client)
     return (url) => f(url)
   }
