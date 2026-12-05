@@ -6,7 +6,8 @@
     "capgate": "tsx src/cli.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "serve": "tsx src/cli.ts serve"
+    "serve": "tsx src/cli.ts serve",
+    "e2e:fork": "tsx scripts/e2e-fork.ts"
   },
   "keywords": [
     "celo",

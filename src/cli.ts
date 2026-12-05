@@ -9,7 +9,7 @@ import { serve } from '@hono/node-server'
 import { createPublicClient, erc20Abi, formatUnits, formatEther, getAddress, http, type Address, type Hex } from 'viem'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { verifyTx } from '@celo/attribution-tags'
-import { POLICY, attributionCode, readAddress, resolveNet, secretsDir, type Net } from './config.js'
+import { POLICY, attributionCode, readAddress, readKey, resolveNet, secretsDir, type Net } from './config.js'
 import { createApp, priceList } from './service/server.js'
 import { registrationFile } from './service/agentcard.js'
 import { buildReceipt } from './service/receipt.js'
@@ -27,7 +27,7 @@ const HELP = `capgate <command> [options]
   revoke                    owner revokes the session key (one transaction)
   register-8004 <uri>       register the agent wallet on the ERC-8004 identity registry
   card [agentId]            print the ERC-8004 registration file
-  serve                     start the x402 receipt service (needs X402_API_KEY)
+  serve                     start the x402 receipt service (X402_API_KEY: settle via x402.celo.org)
   receipt <hash>            build one receipt locally, free, no payment
   statement <owner> <YYYY-MM> [--max N] [--eoa]   run the bookkeeping agent
   verify-tag <hash>         read the ERC-8021 attribution codes of a transaction
@@ -150,19 +150,19 @@ async function main() {
       )
     }
     case 'serve': {
-      const apiKey = process.env.X402_API_KEY
-      if (!apiKey) throw new Error('Missing X402_API_KEY (create one at https://x402.celo.org with the seller wallet)')
+      const apiKey = process.env.X402_API_KEY || undefined
       const port = Number(process.env.PORT ?? 8402)
       const app = createApp({
         net,
         payTo: readAddress(net, 'seller'),
+        settlerKey: readKey(net, 'seller'),
         apiKey,
         publicUrl: serviceUrl,
         agentWallet: readAddress(net, 'admin'),
         agentId: process.env.AGENT_ID ? BigInt(process.env.AGENT_ID) : undefined,
       })
       serve({ fetch: app.fetch, port })
-      return console.log(json({ listening: `http://localhost:${port}`, ...priceList(net) }))
+      return console.log(json({ listening: `http://localhost:${port}`, ...priceList(net, Boolean(apiKey)) }))
     }
     case 'receipt':
       return console.log(json(await buildReceipt(net, args[0] as Hex)))

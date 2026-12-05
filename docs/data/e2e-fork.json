@@ -1,0 +1,42 @@
+{
+  "hash": "0xd6c0fb0bb3ebbd3a5e07bbf33fb7ef02b86790ccfc885a8799ec02511849846f",
+  "settlementOnFork": "0x7269446dbdf332b38c37b3fa12f3e60ba2ce8c39083c7615806c682530fdbd54",
+  "rows": [
+    {
+      "row": "malformed hash",
+      "expected": "400",
+      "got": "400",
+      "ok": true
+    },
+    {
+      "row": "hash not on chain, no charge",
+      "expected": "404",
+      "got": "404",
+      "ok": true
+    },
+    {
+      "row": "no payment header",
+      "expected": "402",
+      "got": "402",
+      "ok": true
+    },
+    {
+      "row": "paid request",
+      "expected": "200",
+      "got": "200",
+      "ok": true
+    },
+    {
+      "row": "receipt is for the asked hash",
+      "expected": "0xd6c0fb0bb3ebbd3a5e07bbf33fb7ef02b86790ccfc885a8799ec02511849846f",
+      "got": "0xd6c0fb0bb3ebbd3a5e07bbf33fb7ef02b86790ccfc885a8799ec02511849846f",
+      "ok": true
+    },
+    {
+      "row": "seller received 0.001 USDC on the fork",
+      "expected": "1000",
+      "got": "1000",
+      "ok": true
+    }
+  ]
+}
