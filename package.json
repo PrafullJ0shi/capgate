@@ -1,15 +1,25 @@
 {
-  "name": "celo-capgate",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "capgate",
+  "version": "0.1.0",
+  "description": "An agent that pays for a per-request receipt service over x402 from an Altana smart agentic wallet on Celo, inside a session key with a spend cap, a contract allowlist and an expiry.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "capgate": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "serve": "tsx src/cli.ts serve"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "keywords": [
+    "celo",
+    "x402",
+    "altana",
+    "erc-8004",
+    "ai-agent",
+    "stablecoin",
+    "session-keys"
+  ],
+  "author": "Prafull Joshi <prafulljoshi92@gmail.com>",
+  "license": "MIT",
+  "type": "module",
   "dependencies": {
     "@altananetwork/sdk": "^1.2.0",
     "@altananetwork/x402-server": "^0.4.0",
@@ -27,5 +37,15 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "bin": {
+    "capgate": "bin/capgate.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PrafullJ0shi/capgate"
   }
 }
