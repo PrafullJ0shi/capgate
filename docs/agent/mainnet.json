@@ -1,7 +1,7 @@
 {
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "capgate",
-  "description": "Bookkeeping agent on Celo. It builds a monthly statement of a wallet's stablecoin transfers and pays a per-request receipt service over x402 from an Altana smart agentic wallet, inside a session key with a daily spend cap, a contract allowlist and an expiry.",
+  "description": "Bookkeeping agent on Celo. It builds a monthly statement of a wallet's stablecoin transfers and buys a per-transaction receipt from a pay-per-request service over x402 (0.001 USDT, EIP-3009). On Celo mainnet it currently pays from the agent wallet's own key with tiny hackathon-faucet amounts; the Altana session key with a daily cap, allowlist, expiry and revoke has been run on Celo Sepolia only.",
   "image": "https://prafullj0shi.github.io/capgate/assets/mark.png",
   "services": [
     {
@@ -17,7 +17,7 @@
       "endpoint": "eip155:42220:0x8B13040e179E58B47Dd0Ef144154B53c9a29B70a"
     }
   ],
-  "x402Support": false,
+  "x402Support": true,
   "active": true,
   "supportedTrust": [
     "reputation"

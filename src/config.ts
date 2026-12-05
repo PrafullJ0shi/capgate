@@ -108,7 +108,8 @@ export function resolveNet(env: NodeJS.ProcessEnv = process.env): Net {
   if (code !== undefined && code !== '' && !isValidCode(code)) {
     throw new Error(`ATTRIBUTION_CODE "${code}" is not a valid ERC-8021 code`)
   }
-  return NETS[name]
+  // CAPGATE_RPC points at another node, e.g. a local anvil fork for a dry run.
+  return env.CAPGATE_RPC ? { ...NETS[name], rpc: env.CAPGATE_RPC } : NETS[name]
 }
 
 /** The attribution code to append, or undefined on testnet when none is set. */

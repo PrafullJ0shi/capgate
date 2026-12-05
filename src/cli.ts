@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { serve } from '@hono/node-server'
-import { createPublicClient, erc20Abi, formatUnits, formatEther, getAddress, http, type Address, type Hex } from 'viem'
+import { createPublicClient, createWalletClient, parseEther, erc20Abi, formatUnits, formatEther, getAddress, http, type Address, type Hex } from 'viem'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { verifyTx } from '@celo/attribution-tags'
 import { POLICY, attributionCode, readAddress, readKey, resolveNet, secretsDir, type Net } from './config.js'
@@ -15,7 +15,7 @@ import { registrationFile } from './service/agentcard.js'
 import { attributionOf, buildReceipt } from './service/receipt.js'
 import { altanaClient, adminSigner, loadSession, saveSession, sessionPolicy, sessionSigner } from './wallet.js'
 import { run, transferHashes, type PayMode } from './agent/agent.js'
-import { identityCount, registerIdentity } from './erc8004.js'
+import { identityCount, registerIdentity, tagged } from './erc8004.js'
 import { prove } from './prove.js'
 
 const HELP = `capgate <command> [options]
@@ -27,6 +27,7 @@ const HELP = `capgate <command> [options]
   grant                     owner grants the agent's session key and approves the pay token as signature checker
   revoke                    owner revokes the session key (one transaction)
   register-8004 <uri>       register the agent wallet on the ERC-8004 identity registry
+  fund-settler <CELO>       agent wallet sends gas (at most 0.1 CELO) to the seller's settler key, tagged
   card [agentId]            print the ERC-8004 registration file
   serve                     start the x402 receipt service (X402_API_KEY: settle via x402.celo.org)
   receipt <hash>            build one receipt locally, free, no payment
@@ -34,7 +35,7 @@ const HELP = `capgate <command> [options]
   prove [--out dir]         testnet only: run the preregistered allow/refuse rows
   verify-tag <hash>         read the ERC-8021 attribution codes of a transaction
 
-Env: CAPGATE_NETWORK=testnet|mainnet, CAPGATE_SECRETS_DIR, ATTRIBUTION_CODE,
+Env: CAPGATE_NETWORK=testnet|mainnet, CAPGATE_SECRETS_DIR, ATTRIBUTION_CODE, CAPGATE_RPC,
      CAPGATE_ALLOW_MAINNET=yes (mainnet only), X402_API_KEY, SERVICE_URL, PORT`
 
 function flag(args: string[], name: string): string | undefined {
@@ -144,6 +145,15 @@ async function main() {
       }
       const r = await registerIdentity(net, uri)
       return console.log(json({ network: net.label, tx: net.explorerTx + r.hash, agentId: r.agentId, tag: attributionCode() ?? null }))
+    }
+    case 'fund-settler': {
+      const amount = parseEther(args[0] ?? '')
+      if (amount <= 0n || amount > parseEther('0.1')) throw new Error('usage: capgate fund-settler <CELO>, at most 0.1')
+      const account = privateKeyToAccount(readKey(net, 'admin'))
+      const wallet = createWalletClient({ account, chain: net.chain, transport: http(net.rpc) })
+      const hash = await wallet.sendTransaction({ to: readAddress(net, 'seller'), value: amount, data: tagged('0x', attributionCode()), chain: net.chain })
+      const rc = await createPublicClient({ chain: net.chain, transport: http(net.rpc) }).waitForTransactionReceipt({ hash })
+      return console.log(json({ network: net.label, status: rc.status, tx: net.explorerTx + hash, CELO: formatEther(amount), tag: attributionCode() ?? null }))
     }
     case 'card': {
       const id = args[0] ? BigInt(args[0]) : undefined
