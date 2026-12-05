@@ -31,7 +31,7 @@ const HELP = `capgate <command> [options]
   card [agentId]            print the ERC-8004 registration file
   serve                     start the x402 receipt service (X402_API_KEY: settle via x402.celo.org)
   receipt <hash>            build one receipt locally, free, no payment
-  statement <owner> <YYYY-MM> [--max N] [--eoa]   run the bookkeeping agent
+  statement <owner> <YYYY-MM> [--max N] [--eoa] [--hashes h1,h2] run the bookkeeping agent
   prove [--out dir]         testnet only: run the preregistered allow/refuse rows
   verify-tag <hash>         read the ERC-8021 attribution codes of a transaction
 
@@ -184,7 +184,9 @@ async function main() {
       const max = Number(flag(args, '--max') ?? 25)
       const mode: PayMode = args.includes('--eoa') ? 'eoa' : 'altana'
       const outDir = flag(args, '--out') ?? path.join('runs', 'local', `${net.name}-${month}-${Date.now()}`)
-      const log = await run({ net, owner, month, serviceUrl, max, outDir, mode })
+      const only = flag(args, '--hashes')
+      const hashes = only ? (only.split(',').filter(Boolean) as Hex[]) : undefined
+      const log = await run({ net, owner, month, serviceUrl, max, outDir, mode, hashes })
       return console.log(json({ outDir, ...log }))
     }
     case 'prove': {
