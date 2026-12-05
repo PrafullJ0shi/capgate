@@ -1,0 +1,18 @@
+{
+  "network": "Celo mainnet",
+  "agentWallet": {
+    "address": "0xC7a2080139F83f49aE0b7728731C8e83A14c0b63",
+    "CELO": "0.10827329",
+    "USDT": "0.097"
+  },
+  "sessionKey": {
+    "address": "0x24056CcC2DD37B300C5c9934Af05C09eDb7e7563",
+    "CELO": "0",
+    "USDT": "0"
+  },
+  "payTo": {
+    "address": "0x8B13040e179E58B47Dd0Ef144154B53c9a29B70a",
+    "CELO": "0.0050165925",
+    "USDT": "0.003"
+  }
+}

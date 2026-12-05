@@ -1,0 +1,23 @@
+{
+  "network": "Celo mainnet",
+  "owner": "0xC7a2080139F83f49aE0b7728731C8e83A14c0b63",
+  "month": "2026-12",
+  "mode": "eoa",
+  "service": "http://localhost:8411",
+  "asked": 1,
+  "paid": 1,
+  "stopped": null,
+  "totals": {
+    "USD₮": {
+      "in": "0.1",
+      "out": "0"
+    }
+  },
+  "payments": [
+    {
+      "hash": "0xc212177a7236b516f8013f4b7a21dda5e31d46a0c0f9cdfee6b12cc5cc4a0147",
+      "status": 200,
+      "settlement": "0x17a9514d0ee2741bd261cd64bba7b7004ae14d2dc12987409b3ebbadbd8753d7"
+    }
+  ]
+}

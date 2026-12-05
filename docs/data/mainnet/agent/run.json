@@ -1,0 +1,22 @@
+{
+  "network": "Celo mainnet",
+  "owner": "0xC7a2080139F83f49aE0b7728731C8e83A14c0b63",
+  "month": "2026-12",
+  "mode": "eoa",
+  "service": "http://localhost:8411",
+  "asked": 2,
+  "paid": 1,
+  "stopped": null,
+  "totals": {},
+  "payments": [
+    {
+      "hash": "0x679e2225f86ef7bcfded8d5a7e285ea94b9ee0d8f8b7c9cc77302f2f9d2971f2",
+      "status": 200,
+      "settlement": "0x8b739c54cb5f04bcd59930441f520c339957533d9eb055e75fb7603b23d734e0"
+    },
+    {
+      "hash": "0xa1a02c1c497bd5db76ed0e25771ef6f1e72fb56a7779fd13868338b2e2eba241",
+      "status": 402
+    }
+  ]
+}
