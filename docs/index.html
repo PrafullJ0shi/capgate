@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>capgate: an agent that pays per request on Celo, inside limits its owner set</title>
+<meta name="description" content="capgate is a bookkeeping agent on Celo that pays a per-request receipt service over x402 from an Altana smart agentic wallet, inside a session key with a daily cap, a contract allowlist and an expiry.">
+<meta property="og:title" content="capgate">
+<meta property="og:description" content="An agent that pays per request on Celo, inside limits its owner set on chain.">
+<meta property="og:image" content="https://prafullj0shi.github.io/capgate/assets/social-preview.png">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+:root { --bg:#FBFAF7; --fg:#1D1F22; --muted:#6B6F76; --accent:#2F6B4F; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181B; --fg:#E6E4DF; --muted:#9AA0A6; --accent:#6FBF94; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.6 "Source Serif 4", Georgia, serif; }
+main { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+p, li { max-width: 72ch; }
+h1 { font-weight:600; font-size: 44px; margin: 0 0 8px; }
+h2 { font-weight:600; font-size: 24px; margin: 48px 0 8px; border-top: 1px solid var(--muted); padding-top: 16px; }
+code, td.n, .mono { font-family: "IBM Plex Mono", monospace; font-size: 15px; }
+a { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 16px; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--muted) 40%, transparent); vertical-align: top; }
+th { font-weight: 600; }
+.lede { font-size: 21px; }
+.muted { color: var(--muted); }
+img { max-width: 100%; height: auto; }
+.ok { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>capgate</h1>
+<p class="lede">A bookkeeping agent on Celo. It pays a per-request receipt service over x402 from an
+Altana smart agentic wallet, and it can only spend inside the limits its owner set.</p>
+
+<h2>The job</h2>
+<p>Someone wants a statement of their wallet's stablecoin transfers for a month. The agent lists
+the transfers, buys one receipt per transaction for 0.001, and writes a CSV with time, direction,
+token, amount, counterparty, network fee and attribution tags. A run log keeps every settlement
+transaction hash.</p>
+
+<h2>The limits</h2>
+<table>
+<tr><th>Rule</th><th>Value</th><th>Checked by</th></tr>
+<tr><td>Allowed contract</td><td class="n">the pay token only</td><td>Altana account, on chain</td></tr>
+<tr><td>Daily cap</td><td class="n">0.02 per UTC day</td><td>Altana account for transactions; Altana SDK before each x402 signature</td></tr>
+<tr><td>Expiry</td><td class="n">3 days after the grant</td><td>Altana account, on chain</td></tr>
+<tr><td>Revoke</td><td class="n">one call by the owner</td><td>Altana account and KeyStore</td></tr>
+</table>
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.png">
+<img src="assets/architecture-light.png" alt="Owner grants a capped session on the Altana account; the agent holds only the session key and pays the x402 receipt service; the wallet is registered on ERC-8004.">
+</picture>
+
+<h2>Results</h2>
+<table>
+<tr><th>Check</th><th>Network</th><th>Result</th></tr>
+<tr><td>Service checks: bad hash, missing hash, challenge, paid call, seller +0.001 USDC</td><td>local fork of Celo Sepolia</td><td class="ok">6 of 6 (<a href="https://github.com/PrafullJ0shi/capgate/blob/main/docs/data/e2e-fork.json">data</a>)</td></tr>
+<tr><td>Unit tests</td><td>none</td><td class="ok">18 passing</td></tr>
+<tr><td>Altana grant cost (quote only)</td><td>Celo Sepolia</td><td class="n">0.24 to 0.48 S-CELO</td></tr>
+<tr><td>Altana grant cost (quote only)</td><td>Celo mainnet</td><td class="n">12.58 to 25.16 CELO</td></tr>
+<tr><td>Preregistered proof rows R1 to R7</td><td>Celo Sepolia</td><td>not run yet</td></tr>
+</table>
+<p class="muted">Only results that were run are listed. Mainnet transactions will carry the
+hackathon's ERC-8021 attribution tag; the code refuses mainnet without it.</p>
+
+<h2>Use it</h2>
+<p class="mono">git clone https://github.com/PrafullJ0shi/capgate<br>cd capgate &amp;&amp; npm install &amp;&amp; npm test<br>node bin/capgate.mjs help</p>
+<p>Source, guides and evidence: <a href="https://github.com/PrafullJ0shi/capgate">github.com/PrafullJ0shi/capgate</a>.
+Built with AI-assisted coding.</p>
+</main>
+</body>
+</html>
