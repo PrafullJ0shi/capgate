@@ -1,0 +1,58 @@
+{
+  "network": "Celo mainnet",
+  "readAt": "2026-12-05T14:12:48.147Z",
+  "registerSession": {
+    "lines": [
+      {
+        "chainId": 42220,
+        "kind": "account",
+        "payer": "0xC7a2080139F83f49aE0b7728731C8e83A14c0b63",
+        "feeToken": "0x0000000000000000000000000000000000000000",
+        "value": "12582207568907031668",
+        "needed": "12582207568907031668",
+        "neededFromRelay": false,
+        "reason": "Not enough CELO for the registration: needs about 25.164415 CELO, you have 0 CELO. Add CELO on Celo."
+      }
+    ],
+    "balances": [
+      {
+        "chainId": 42220,
+        "address": "0xC7a2080139F83f49aE0b7728731C8e83A14c0b63",
+        "token": "0x0000000000000000000000000000000000000000",
+        "symbol": "CELO",
+        "decimals": 18,
+        "balance": "0",
+        "needed": "12582207568907031668",
+        "sufficient": false
+      }
+    ],
+    "complete": false
+  },
+  "skipSessionRegistration": {
+    "lines": [
+      {
+        "chainId": 42220,
+        "kind": "account",
+        "payer": "0xC7a2080139F83f49aE0b7728731C8e83A14c0b63",
+        "feeToken": "0x0000000000000000000000000000000000000000",
+        "value": "0",
+        "needed": "0",
+        "neededFromRelay": false,
+        "reason": "Not enough CELO for the registration: needs about 12.582207 CELO, you have 0 CELO. Add CELO on Celo."
+      }
+    ],
+    "balances": [
+      {
+        "chainId": 42220,
+        "address": "0xC7a2080139F83f49aE0b7728731C8e83A14c0b63",
+        "token": "0x0000000000000000000000000000000000000000",
+        "symbol": "CELO",
+        "decimals": 18,
+        "balance": "0",
+        "needed": "0",
+        "sufficient": true
+      }
+    ],
+    "complete": false
+  }
+}

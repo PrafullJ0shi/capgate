@@ -10,7 +10,7 @@ the page should look like marketing.
 
 ## Type
 
-- Headings and body: **Source Serif 4** (Google Fonts), weights 400 and 600.
+- Headings and body: **Source Serif** (Source Serif 4 on the web page, Source Serif Pro in the PNG figures), weights 400 and 600.
 - Numbers, addresses, hashes, code: **IBM Plex Mono**, weight 400.
 - No other fonts. Not Inter, Roboto or Space Grotesk.
 

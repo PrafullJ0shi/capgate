@@ -1,0 +1,29 @@
+{
+  "network": "Celo Sepolia (testnet)",
+  "register": true,
+  "lines": [
+    {
+      "chainId": 11142220,
+      "kind": "account",
+      "payer": "0x65bBE1E267250D77F0424705B30484aEF3523F82",
+      "feeToken": "0x0000000000000000000000000000000000000000",
+      "value": "239182430963252880",
+      "needed": "239182430963252880",
+      "neededFromRelay": false,
+      "reason": "Not enough S-CELO for the registration: needs about 0.478364 S-CELO, you have 0 S-CELO. Add S-CELO on Celo Sepolia Testnet."
+    }
+  ],
+  "balances": [
+    {
+      "chainId": 11142220,
+      "address": "0x65bBE1E267250D77F0424705B30484aEF3523F82",
+      "token": "0x0000000000000000000000000000000000000000",
+      "symbol": "S-CELO",
+      "decimals": 18,
+      "balance": "0",
+      "needed": "239182430963252880",
+      "sufficient": false
+    }
+  ],
+  "complete": false
+}
