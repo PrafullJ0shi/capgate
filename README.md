@@ -4,8 +4,8 @@
 </picture>
 
 [![unit tests](https://img.shields.io/badge/unit_tests-18_passing-2F6B4F)](test)
+[![testnet proof](https://img.shields.io/badge/testnet_proof-7%2F7_rows-2F6B4F)](docs/EVIDENCE.md)
 [![fork check](https://img.shields.io/badge/fork_e2e-6%2F6-2F6B4F)](docs/data/e2e-fork.json)
-[![node](https://img.shields.io/badge/node-22%2B-5B6066)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-5B6066)](LICENSE)
 
 capgate is a bookkeeping agent for Celo. Give it a wallet and a month; it lists the wallet's
@@ -37,7 +37,10 @@ Live page: https://prafullj0shi.github.io/capgate/
   exactly 0.001 USDC to the seller ([evidence](docs/EVIDENCE.md)).
 - Altana grant cost, read-only quotes: about 0.24 to 0.48 S-CELO on testnet, about 12.58 to 25.16
   CELO on mainnet ([docs/MAINNET.md](docs/MAINNET.md)).
-- Testnet proof rows: preregistered in [PREREGISTRATION.md](PREREGISTRATION.md), not run yet.
+- Celo Sepolia, 5 Dec 2026: 7 of 7 preregistered rows matched. The session sent 0.001 USDC
+  inside its policy, was stopped calling a contract off its allowlist and sending over its cap,
+  bought exactly 19 receipts over x402 before the cap stopped it, and could not act after the
+  owner revoked it in one transaction ([evidence with every tx hash](docs/EVIDENCE.md)).
 
 ## Install
 
@@ -87,8 +90,9 @@ Then follow [docs/TESTNET.md](docs/TESTNET.md) for faucets, the grant, the servi
 
 ## Not tested yet
 
-- The Altana grant, x402 payments from the session key, and the proof rows on Celo Sepolia.
-- Any mainnet transaction. The Altana KeyStore fee on mainnet is far above the 0.25 CELO the
+- A mined transaction that reverts on chain: the refusals in the testnet run were stopped by the
+  Altana SDK and relay before inclusion.
+- Any mainnet Altana transaction. The Altana KeyStore fee on mainnet is far above the 0.25 CELO the
   hackathon faucet gives, so the mainnet session is not funded.
 - A public host for the receipt service.
 

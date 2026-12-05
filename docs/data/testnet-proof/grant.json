@@ -1,0 +1,45 @@
+{
+  "network": "Celo Sepolia (testnet)",
+  "wallet": "0x65bBE1E267250D77F0424705B30484aEF3523F82",
+  "sessionKey": "0x0410895105c233cf1389d698cbc1ad8e6dcb1c0a07fb5f7569afbe8f34fefc4f5da191516713174df49402b3aef3ddabbdc440347bf89b8762b1e4ef58e12b9559",
+  "grantTx": "0x366d2605628becb53d3b0035b3cc763422c2e945c8b2f67df0b921956e9b043d",
+  "status": "granted",
+  "legs": [
+    {
+      "chainId": 11142220,
+      "kind": "account",
+      "status": "CONFIRMED",
+      "transactionHash": "0x366d2605628becb53d3b0035b3cc763422c2e945c8b2f67df0b921956e9b043d",
+      "blockNumber": "43196886"
+    },
+    {
+      "chainId": 11142220,
+      "kind": "registry",
+      "status": "CONFIRMED",
+      "via": "bundled",
+      "transactionHash": "0x366d2605628becb53d3b0035b3cc763422c2e945c8b2f67df0b921956e9b043d",
+      "blockNumber": "43196886"
+    }
+  ],
+  "approveCheckerTx": "0x0e57e7f51a2d8b39f2d1999210d6c92f68584d62d3f7e92497067c1610f85b9a",
+  "approveStatus": "CONFIRMED",
+  "policy": {
+    "allow": [
+      {
+        "to": "0x01C5C0122039549AD1493B8220cABEdD739BC44E"
+      }
+    ],
+    "spend": [
+      {
+        "limit": "20000",
+        "period": "day",
+        "token": "0x01C5C0122039549AD1493B8220cABEdD739BC44E"
+      },
+      {
+        "limit": "300000000000000000",
+        "period": "day"
+      }
+    ],
+    "expiry": "2026-12-08T14:27:46.000Z"
+  }
+}

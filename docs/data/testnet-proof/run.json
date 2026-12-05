@@ -1,0 +1,118 @@
+{
+  "network": "Celo Sepolia (testnet)",
+  "owner": "0x65bBE1E267250D77F0424705B30484aEF3523F82",
+  "month": "2026-12",
+  "mode": "altana",
+  "service": "http://localhost:8402",
+  "asked": 25,
+  "paid": 19,
+  "stopped": "daily spend cap reached; nothing more was signed",
+  "totals": {
+    "USDC": {
+      "in": "20",
+      "out": "1.111649"
+    }
+  },
+  "payments": [
+    {
+      "hash": "0x8a94f7d5e8943c0f3a1c7c4e92737da60ffcb2e2ce71cc5562d528062f1fcf76",
+      "status": 200,
+      "settlement": "0xdfd5fcb60a1b6bc576a2d900fc57d88ed6e8e231227a17c946eba47f0523840f"
+    },
+    {
+      "hash": "0x0e57e7f51a2d8b39f2d1999210d6c92f68584d62d3f7e92497067c1610f85b9a",
+      "status": 200,
+      "settlement": "0x73081f42a99be094b5c799c162098b8040ecc09f3c3cd9f594070bf574823ecc"
+    },
+    {
+      "hash": "0xe1cc60007807c6984cb12b431f44e5e85fcf9f3dc04c309ae07aaf4cddbcaccd",
+      "status": 200,
+      "settlement": "0xe3892ffde67b9bb01357c4a4f3d7d4d98aae0be2eb63ed4e5d126ac34f01327d"
+    },
+    {
+      "hash": "0x366d2605628becb53d3b0035b3cc763422c2e945c8b2f67df0b921956e9b043d",
+      "status": 200,
+      "settlement": "0x81df946804369a888836654ef39b19712b3b629dffeff56022de9fc0b1e50763"
+    },
+    {
+      "hash": "0xfe5ca7d0f09f145662b9b758f98bf0c6a7b33f4959b85c0b12554979258a05a3",
+      "status": 200,
+      "settlement": "0x45da99cac95d300fb9c0ada6a5fb6d70aea196f1a9c271eafe7cce5c50d7197f"
+    },
+    {
+      "hash": "0x13b2533d761751f45c1a991901df3abe9e38a6a9d66838e09cd3de3d860427ce",
+      "status": 200,
+      "settlement": "0x449b52074e940924016e79316de9f57ed90afae4de4fb3c23ffae7a79bb7e2c8"
+    },
+    {
+      "hash": "0xd71151beaa1e635f46d108bb7a168aeba6ceb9b7abe81372d87350f877ce6bd4",
+      "status": 200,
+      "settlement": "0x75efb35c3c8a347d796048adad5c2647bb37ea422ad49e6921a6057e6c8bfe43"
+    },
+    {
+      "hash": "0xb8819fe6abbe68460c3a749c939d8b415186b8bd1be16241ee9f122e95fe7ba0",
+      "status": 200,
+      "settlement": "0x233b5cea7355d9976079aef100d3decc57d95ad0713a13b451cc147c9b3c009a"
+    },
+    {
+      "hash": "0xc3c2a0a0dbd7c454ad3a00fc43fac1309e90caadfd8be851d865914e10699ed3",
+      "status": 200,
+      "settlement": "0x6000d7df9385faba0a3cedb1b532ee28ab000b1d49b15aabb7021f85550709f9"
+    },
+    {
+      "hash": "0xcdc2422d8a9b8595f235e01e4a88851a5710c9c3fc19d4a68532687b2e29cd95",
+      "status": 200,
+      "settlement": "0x45725618f825b0c0ff3549a1ff65dc96e323f66a86b52ddc9a46eec629c233c4"
+    },
+    {
+      "hash": "0xfdf25cff6a973ae335b7ed5a8c20c1086425efb15a54533c3f29a5456eeae701",
+      "status": 200,
+      "settlement": "0x6a7710b597150d480dc9c48cda9f7cb3a6284426a30d5be12c1a44ca6a9eebef"
+    },
+    {
+      "hash": "0x3368dc3456c57ee568cb0f4087e4f790ee1790807cc15ca195b7e2f2cd3d306f",
+      "status": 200,
+      "settlement": "0xa0d2286e10252288e78617a0561767a1153bfb397b55041ca315b012d54c0331"
+    },
+    {
+      "hash": "0xd6c0fb0bb3ebbd3a5e07bbf33fb7ef02b86790ccfc885a8799ec02511849846f",
+      "status": 200,
+      "settlement": "0xd24c2a7f554175c5b4ab34243ab8951236392087d16c5fdd7b5e0f108b9dae6b"
+    },
+    {
+      "hash": "0xadc35dd9892666cc232fe4517f6073c09235074e015b9296d0202a29c231ba36",
+      "status": 200,
+      "settlement": "0x662b5f5ecdca38559082891eea76e641a965ab306aa9b6758e61bf2b1e8c8c82"
+    },
+    {
+      "hash": "0x0e825a60e987e9b087ec383bed53fae539f288003aef466849236a3461161b74",
+      "status": 200,
+      "settlement": "0xaa261e32ee9d5e5fa5907b5e0c15ad8767f453baf2ae67c158e1a67f9f968ca0"
+    },
+    {
+      "hash": "0xf15d95f32fe6c1cd793bab17ee38dde3df32aa05eed7d4a92488ea49b80afc35",
+      "status": 200,
+      "settlement": "0x43333d699d2d568ea6ea39400aa2b1e525fed59799610b084b7f1978598ed956"
+    },
+    {
+      "hash": "0x69fc86aae7dec4ef6f5f61acaae4433d2ec417ae2e94338ff5d070b2c97b3640",
+      "status": 200,
+      "settlement": "0x7b25365defc4599796e99d3daec2556f6a0a6e5586bb7489e20ce13e5f2391cb"
+    },
+    {
+      "hash": "0x0b943a2f66aba98dfa4de4db477ceb8554549597a80f86132d01f788ef75167c",
+      "status": 200,
+      "settlement": "0x8511e68010952fb8b6dfdabb6b4f4ed32753f867413929d1394914adc5d6228e"
+    },
+    {
+      "hash": "0x94619f720341c612853619fd13ff72dcd7f94134fb846d5700b65eb467224884",
+      "status": 200,
+      "settlement": "0x2c47b8a66b603398b7e5d2098a7747a2fe31d031b51944ddc3117b41af5d01be"
+    },
+    {
+      "hash": "0xb592877da4c6563e907fd8380e75eac9e7e707c0d208859db9716a0e3e2db6af",
+      "status": 0,
+      "error": "spend_limit_exceeded"
+    }
+  ]
+}

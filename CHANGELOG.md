@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-12-05
+
+- Testnet proof run on Celo Sepolia: 7 of 7 preregistered rows, tx hashes in docs/EVIDENCE.md.
+- `verify-tag` also reads the tag from relayed transaction input.
+- Testnet relay-fee cap raised to 0.3 S-CELO per day (amendment in PREREGISTRATION.md).
+
 ## 0.1.0 - 2026-12-05
 
 - Receipt service: `GET /receipt/{txHash}` for 0.001 USDC (testnet) or USD₮ (mainnet) over x402,

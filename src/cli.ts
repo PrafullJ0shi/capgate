@@ -12,7 +12,7 @@ import { verifyTx } from '@celo/attribution-tags'
 import { POLICY, attributionCode, readAddress, readKey, resolveNet, secretsDir, type Net } from './config.js'
 import { createApp, priceList } from './service/server.js'
 import { registrationFile } from './service/agentcard.js'
-import { buildReceipt } from './service/receipt.js'
+import { attributionOf, buildReceipt } from './service/receipt.js'
 import { altanaClient, adminSigner, loadSession, saveSession, sessionPolicy, sessionSigner } from './wallet.js'
 import { run, transferHashes, type PayMode } from './agent/agent.js'
 import { identityCount, registerIdentity } from './erc8004.js'
@@ -186,7 +186,10 @@ async function main() {
       return console.log(json(await transferHashes(net, getAddress(args[0] ?? ''), args[1] ?? '', Number(flag(args, '--max') ?? 25))))
     case 'verify-tag': {
       const pc = createPublicClient({ chain: net.chain, transport: http(net.rpc) })
-      return console.log(json(await verifyTx({ client: pc as never, hash: args[0] as Hex })))
+      const viaSdk = await verifyTx({ client: pc as never, hash: args[0] as Hex })
+      // Altana relays wrap the call, so also read the last ERC-8021 marker in the raw input.
+      const tx = await pc.getTransaction({ hash: args[0] as Hex })
+      return console.log(json({ verifyTx: viaSdk, inInput: attributionOf(tx.input) }))
     }
     default:
       console.log(HELP)

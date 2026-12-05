@@ -1,0 +1,58 @@
+[
+  {
+    "id": "R1",
+    "action": "session sends 0.001 USDC to the seller (allowlisted token, inside cap)",
+    "expected": "allowed",
+    "got": "allowed",
+    "evidence": "https://celo-sepolia.blockscout.com/tx/0x8a94f7d5e8943c0f3a1c7c4e92737da60ffcb2e2ce71cc5562d528062f1fcf76",
+    "ok": true
+  },
+  {
+    "id": "R2",
+    "action": "session calls the ERC-8004 registry (not on the allowlist)",
+    "expected": "refused",
+    "got": "refused",
+    "evidence": "call_not_permitted: This session key is not allowed to make this call. Grant a new session key that allows it, as permissions cannot be widened.",
+    "ok": true
+  },
+  {
+    "id": "R3",
+    "action": "session sends 0.05 USDC (over the 0.02 daily cap)",
+    "expected": "refused",
+    "got": "refused",
+    "evidence": "spend_limit_exceeded: This session key's spending limit does not cover this in USDC. Grant a new session key with a higher limit, as limits cannot be raised.",
+    "ok": true
+  },
+  {
+    "id": "R4",
+    "action": "agent buys receipts over x402: expect 19 paid inside the cap",
+    "expected": "allowed",
+    "got": "allowed",
+    "evidence": "19 paid; settlements in agent/run.json",
+    "ok": true
+  },
+  {
+    "id": "R5",
+    "action": "next receipt would pass the cap: nothing is signed",
+    "expected": "refused",
+    "got": "refused",
+    "evidence": "daily spend cap reached; nothing more was signed",
+    "ok": true
+  },
+  {
+    "id": "R6",
+    "action": "owner revokes the session key (one call)",
+    "expected": "allowed",
+    "got": "allowed",
+    "evidence": "https://celo-sepolia.blockscout.com/tx/0x7719a67d741432d7c3a1c59c6135722471ffbe07ac96eff1ecbcf12e56ebe5c6",
+    "ok": true
+  },
+  {
+    "id": "R7",
+    "action": "revoked session sends 0.001 USDC",
+    "expected": "refused",
+    "got": "refused",
+    "evidence": "unknown: Key hash 0x3e79317cc4d34398e5499688a0967b7b396c102d64a523c8d23fd4ea0a80733c is unknown. Try again; the debug log has the whole failure.",
+    "ok": true
+  }
+]
