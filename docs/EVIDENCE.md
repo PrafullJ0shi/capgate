@@ -80,3 +80,42 @@ x402 settlements for R4 (seller key settled each EIP-3009 transfer; 0.001 USDC e
 17. [0x7b25365defc4599796e99d3daec2556f6a0a6e5586bb7489e20ce13e5f2391cb](https://celo-sepolia.blockscout.com/tx/0x7b25365defc4599796e99d3daec2556f6a0a6e5586bb7489e20ce13e5f2391cb) (receipt for `0x69fc86aa…`)
 18. [0x8511e68010952fb8b6dfdabb6b4f4ed32753f867413929d1394914adc5d6228e](https://celo-sepolia.blockscout.com/tx/0x8511e68010952fb8b6dfdabb6b4f4ed32753f867413929d1394914adc5d6228e) (receipt for `0x0b943a2f…`)
 19. [0x2c47b8a66b603398b7e5d2098a7747a2fe31d031b51944ddc3117b41af5d01be](https://celo-sepolia.blockscout.com/tx/0x2c47b8a66b603398b7e5d2098a7747a2fe31d031b51944ddc3117b41af5d01be) (receipt for `0x94619f72…`)
+
+## Celo mainnet (5 Dec 2026, 9:13–9:15 PM IST)
+
+Tiny amounts, on purpose. The agent wallet 0xC7a2080139F83f49aE0b7728731C8e83A14c0b63 holds only
+what the two hackathon faucets gave: 0.218 CELO ([0xa1a02c1c…a241](https://celoscan.io/tx/0xa1a02c1c497bd5db76ed0e25771ef6f1e72fb56a7779fd13868338b2e2eba241))
+and 0.1 USD₮ ([0xc212177a…0147](https://celoscan.io/tx/0xc212177a7236b516f8013f4b7a21dda5e31d46a0c0f9cdfee6b12cc5cc4a0147)),
+forwarded from the wallet that claimed them (0x1D11bedb25815f94D4529A9Ba97234F2fBdD77A5, which
+received 0.25 CELO and 0.1 USD₮ from the faucets and nothing else). No other money was used.
+
+The Altana session was not run on mainnet (KeyStore fee about 12.6 CELO, see above). On mainnet the
+agent pays with the agent wallet's own key (`statement --eoa`), and the seller settles with its own
+settler key. Data: [data/mainnet/](data/mainnet/).
+
+| Step | Transaction | Amount | Network fee (CELO) | Tag |
+|---|---|---|---|---|
+| ERC-8004 register, agentId **10272** | [0x5cc0945c…d2bc](https://celoscan.io/tx/0x5cc0945c14018d5d8cd88b99f988b97bd5c2d61695580359378a73b0e8cfd2bc) | – | 0.036137 | celo_22e00bf7221f |
+| Gas to the seller's settler key | [0x679e2225…71f2](https://celoscan.io/tx/0x679e2225f86ef7bcfded8d5a7e285ea94b9ee0d8f8b7c9cc77302f2f9d2971f2) | 0.04 CELO | 0.004530 | celo_22e00bf7221f |
+| x402 receipt 1, settled | [0x8b739c54…34e0](https://celoscan.io/tx/0x8b739c54cb5f04bcd59930441f520c339957533d9eb055e75fb7603b23d734e0) | 0.001 USD₮ | 0.020632 (seller) | none (x402 settlement) |
+| x402 receipt 2, not settled | – (HTTP 402) | 0 | – | – |
+| Gas top-up | [0x4ef33b6d…e70a](https://celoscan.io/tx/0x4ef33b6da59818accb04143cdf18c3fbf0ce0476e6cadf31d0474338d922e70a) | 0.005 CELO | 0.004530 | celo_22e00bf7221f |
+| x402 receipt 3, settled | [0x1509a545…3657](https://celoscan.io/tx/0x1509a54558d656b6693dcc9bee7ff2c5c4fefc3bf2c5d9b842e2ab01cc4e3657) | 0.001 USD₮ | 0.017178 (seller) | none (x402 settlement) |
+| Gas top-up | [0x95fe6e17…d185](https://celoscan.io/tx/0x95fe6e17d4a4edf68a1997962306c5a4235f900de33a3a3282c1e59e8315d185) | 0.015 CELO | 0.004530 | celo_22e00bf7221f |
+| x402 receipt 4 (for the USD₮ faucet transfer), settled | [0x17a9514d…53d7](https://celoscan.io/tx/0x17a9514d0ee2741bd261cd64bba7b7004ae14d2dc12987409b3ebbadbd8753d7) | 0.001 USD₮ | 0.017174 (seller) | none (x402 settlement) |
+
+What this shows and what it does not:
+
+- 3 paid receipts, 0.003 USD₮ in total, each settled on chain by EIP-3009 `transferWithAuthorization`
+  from the agent wallet to the PayTo address 0x8B13040e179E58B47Dd0Ef144154B53c9a29B70a.
+- Receipt 2 failed honestly: the settler key had 0.0194 CELO left and a settlement costs about
+  0.017–0.021 CELO at 202.5 gwei, so the service answered 402 and nothing was charged.
+- The tag was read back from the chain with `capgate verify-tag` on the register and gas-transfer
+  transactions. x402 settlements carry no tag (the seller submits them); the PayTo address is
+  given to Loops House for that reason.
+- Network fees dwarf the payments: about 0.055 CELO of seller gas to move 0.003 USD₮. A facilitator
+  (x402.celo.org) would carry that gas instead; it needs an API key from its dashboard, which we
+  have not set up.
+- Balances after (Celo mainnet): agent wallet 0.108273 CELO and 0.097 USD₮; PayTo 0.005017 CELO
+  and 0.003 USD₮ ([data/mainnet/balances-after.json](data/mainnet/balances-after.json)).
+- These are our own transactions, not outside users.

@@ -93,7 +93,9 @@ Then follow [docs/TESTNET.md](docs/TESTNET.md) for faucets, the grant, the servi
 - A mined transaction that reverts on chain: the refusals in the testnet run were stopped by the
   Altana SDK and relay before inclusion.
 - Any mainnet Altana transaction. The Altana KeyStore fee on mainnet is far above the 0.25 CELO the
-  hackathon faucet gives, so the mainnet session is not funded.
+  hackathon faucet gives, so the mainnet session is not funded. On mainnet the agent is registered on
+  ERC-8004 (agentId 10272) and bought 3 receipts for 0.001 USD₮ each from its own key, with faucet
+  funds only ([evidence](docs/EVIDENCE.md)).
 - A public host for the receipt service.
 
 ## Notes
